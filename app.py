@@ -203,13 +203,13 @@ def generate_response(question, relevant_chunks):
     context = "\n\n".join(relevant_chunks)
     prompt = (
         "You are an assistant for question-answering tasks. Use the following pieces of "
-        "retrieved context to answer the question. If you don't know the answer, say that you "
-        "don't know. Use three sentences maximum and keep the answer concise."
+        "retrieved context to answer the question. You should answer based only on the retrieved context. If the answer is not present in the retrieved context, then say I don't know the answer. Do not make up an answer."
+        "Use three sentences maximum and keep the answer concise."
         "\n\nContext:\n" + context + "\n\nQuestion:\n" + question
     )
 
     response = client.chat.completions.create(
-        model="gpt-3.5-turbo",
+        model="gpt-4o-mini",
         messages=[
             {
                 "role": "system",
@@ -229,7 +229,7 @@ def generate_response(question, relevant_chunks):
 # Example query
 # query_documents("tell me about AI replacing TV writers strike.")
 # Example query and response generation
-question = "tell me about databricks"
+question = "What is the capital of France?"
 relevant_chunks = query_documents(question)
 answer = generate_response(question, relevant_chunks)
 
